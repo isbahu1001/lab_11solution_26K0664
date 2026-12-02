@@ -3,60 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 
-/* ---------- small safe-input helpers (used by every task) ---------- */
-void readStr(const char *prompt, char *dst, int size)
-{
-    for (;;) {
-        printf("%s", prompt);
-        if (!fgets(dst, size, stdin)) exit(0);
-        dst[strcspn(dst, "\r\n")] = '\0';
-        if (dst[0]) return;
-        printf("Input cannot be empty.\n");
-    }
-}
-int readInt(const char *prompt)
-{
-    char b[64]; int v;
-    for (;;) {
-        printf("%s", prompt);
-        if (!fgets(b, sizeof b, stdin)) exit(0);
-        if (sscanf(b, "%d", &v) == 1) return v;
-        printf("Invalid number.\n");
-    }
-}
-float readFloat(const char *prompt)
-{
-    char b[64]; float v;
-    for (;;) {
-        printf("%s", prompt);
-        if (!fgets(b, sizeof b, stdin)) exit(0);
-        if (sscanf(b, "%f", &v) == 1) return v;
-        printf("Invalid number.\n");
-    }
-}
-char readChar(const char *prompt)
-{
-    char b[64]; char c;
-    for (;;) {
-        printf("%s", prompt);
-        if (!fgets(b, sizeof b, stdin)) exit(0);
-        if (sscanf(b, " %c", &c) == 1) return c;
-        printf("Invalid input.\n");
-    }
-}
-/* case-insensitive string compare (0 = equal) */
-int ciCmp(const char *a, const char *b)
-{
-    while (*a && *b) {
-        int x = tolower((unsigned char)*a), y = tolower((unsigned char)*b);
-        if (x != y) return x - y;
-        a++; b++;
-    }
-    return tolower((unsigned char)*a) - tolower((unsigned char)*b);
-}
-/* --------------------------------------------------------------- */
 
-/* Task 9: Real-Time Event Attendance Counter (Dynamic Memory) */
 typedef struct {
     int gateID;
     int entries;
